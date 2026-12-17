@@ -262,11 +262,14 @@ export function createBubble(
 
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
-  const htmlInCanvas = Boolean(
-    sourceCtx &&
-    typeof sourceCtx.drawElementImage === "function" &&
-    typeof paintable.requestPaint === "function",
-  );
+  // Keep in sync with the React wrapper's DOM-vs-native choice — see FlameWrap.
+  const htmlInCanvas =
+    supportsHtmlInCanvas() &&
+    Boolean(
+      sourceCtx &&
+      typeof sourceCtx.drawElementImage === "function" &&
+      typeof paintable.requestPaint === "function",
+    );
 
   let contentDirty = false;
   let wake = () => {};

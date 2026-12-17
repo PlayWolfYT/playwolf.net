@@ -431,11 +431,16 @@ export function createFlameWrap(
 
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
-  const htmlInCanvas = Boolean(
-    sourceCtx &&
-    typeof sourceCtx.drawElementImage === "function" &&
-    typeof paintable.requestPaint === "function",
-  );
+  // Must match the React wrapper: if DOM fallback is active the source canvas
+  // is `display:none`, so treating API presence as "native" sizes the flame
+  // against a 0×0 box and the rim disappears (Opera GX / OT Chromium).
+  const htmlInCanvas =
+    supportsHtmlInCanvas() &&
+    Boolean(
+      sourceCtx &&
+      typeof sourceCtx.drawElementImage === "function" &&
+      typeof paintable.requestPaint === "function",
+    );
 
   let contentDirty = false;
   let wake = () => {};
