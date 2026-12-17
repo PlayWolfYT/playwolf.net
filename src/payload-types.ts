@@ -159,6 +159,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -189,6 +190,7 @@ export interface Media {
    * Generated on upload and used as the `next/image` blur placeholder.
    */
   blurDataURL?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -255,6 +257,7 @@ export interface FriendImage {
     width?: number | null;
     height?: number | null;
   };
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -329,6 +332,7 @@ export interface CharacterImage {
     width?: number | null;
     height?: number | null;
   };
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -403,6 +407,7 @@ export interface ProjectImage {
     width?: number | null;
     height?: number | null;
   };
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -477,6 +482,7 @@ export interface SiteImage {
     width?: number | null;
     height?: number | null;
   };
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1212,6 +1218,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -1230,6 +1237,7 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   blurDataURL?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1299,6 +1307,7 @@ export interface FriendImagesSelect<T extends boolean = true> {
         width?: T;
         height?: T;
       };
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1378,6 +1387,7 @@ export interface CharacterImagesSelect<T extends boolean = true> {
         width?: T;
         height?: T;
       };
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1457,6 +1467,7 @@ export interface ProjectImagesSelect<T extends boolean = true> {
         width?: T;
         height?: T;
       };
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1536,6 +1547,7 @@ export interface SiteImagesSelect<T extends boolean = true> {
         width?: T;
         height?: T;
       };
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

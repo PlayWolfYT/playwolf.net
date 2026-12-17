@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { supportsHtmlInCanvas } from "@/components/canvasui/htmlInCanvas";
+
 export interface FlameWrapOptions {
   /** Flame color as [r, g, b] in 0-1 range. */
   color?: [number, number, number];
@@ -411,17 +413,6 @@ void main () {
   outColor = vec4(col, alpha);
 }`;
 
-export function supportsHtmlInCanvas(): boolean {
-  if (typeof document === "undefined") return false;
-  const probe = document.createElement("canvas") as PaintableCanvas;
-  const ctx = probe.getContext("2d") as ElementImageContext | null;
-  return Boolean(
-    ctx &&
-    typeof ctx.drawElementImage === "function" &&
-    typeof probe.requestPaint === "function",
-  );
-}
-
 export function createFlameWrap(
   elements: FlameWrapElements,
   options: FlameWrapOptions = {},
@@ -440,11 +431,16 @@ export function createFlameWrap(
 
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
-  const htmlInCanvas = Boolean(
-    sourceCtx &&
-    typeof sourceCtx.drawElementImage === "function" &&
-    typeof paintable.requestPaint === "function",
-  );
+  // Must match the React wrapper: if DOM fallback is active the source canvas
+  // is `display:none`, so treating API presence as "native" sizes the flame
+  // against a 0×0 box and the rim disappears (Opera GX / OT Chromium).
+  const htmlInCanvas =
+    supportsHtmlInCanvas() &&
+    Boolean(
+      sourceCtx &&
+      typeof sourceCtx.drawElementImage === "function" &&
+      typeof paintable.requestPaint === "function",
+    );
 
   let contentDirty = false;
   let wake = () => {};
