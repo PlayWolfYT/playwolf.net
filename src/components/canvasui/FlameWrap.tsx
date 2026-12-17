@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { supportsHtmlInCanvas } from "@/components/canvasui/htmlInCanvas";
+
 export interface FlameWrapOptions {
   /** Flame color as [r, g, b] in 0-1 range. */
   color?: [number, number, number];
@@ -410,17 +412,6 @@ void main () {
   float alpha = clamp(fireA + baseA * (1.0 - fireA) + halo * 0.5, 0.0, 1.0);
   outColor = vec4(col, alpha);
 }`;
-
-export function supportsHtmlInCanvas(): boolean {
-  if (typeof document === "undefined") return false;
-  const probe = document.createElement("canvas") as PaintableCanvas;
-  const ctx = probe.getContext("2d") as ElementImageContext | null;
-  return Boolean(
-    ctx &&
-    typeof ctx.drawElementImage === "function" &&
-    typeof probe.requestPaint === "function",
-  );
-}
 
 export function createFlameWrap(
   elements: FlameWrapElements,

@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { supportsHtmlInCanvas } from "@/components/canvasui/htmlInCanvas";
+
 export interface CanvasOptions {
   /** Height of one woven thread in CSS pixels. */
   threadSize?: number;
@@ -308,17 +310,6 @@ void main () {
   float alpha = mix(content.a, 1.0, amt);
   outColor = vec4(col, alpha);
 }`;
-
-export function supportsHtmlInCanvas(): boolean {
-  if (typeof document === "undefined") return false;
-  const probe = document.createElement("canvas") as PaintableCanvas;
-  const ctx = probe.getContext("2d") as ElementImageContext | null;
-  return Boolean(
-    ctx &&
-    typeof ctx.drawElementImage === "function" &&
-    typeof probe.requestPaint === "function",
-  );
-}
 
 export function createCanvas(
   elements: CanvasElements,
