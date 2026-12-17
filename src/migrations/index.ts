@@ -10,6 +10,7 @@ import * as migration_20260812_105447_alt_versions from './20260812_105447_alt_v
 import * as migration_20260813_141500_twitch_youtube_link_kinds from './20260813_141500_twitch_youtube_link_kinds';
 import * as migration_20260814_131257_hot_query_indexes from './20260814_131257_hot_query_indexes';
 import * as migration_20260923_191224_maintenance_excluded_path_labels from './20260923_191224_maintenance_excluded_path_labels';
+import * as migration_20261217_195128_payload_3_97_security_fields from './20261217_195128_payload_3_97_security_fields';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20260923_191224_maintenance_excluded_path_labels.up,
     down: migration_20260923_191224_maintenance_excluded_path_labels.down,
     name: '20260923_191224_maintenance_excluded_path_labels',
+  },
+  {
+    up: migration_20261217_195128_payload_3_97_security_fields.up,
+    down: migration_20261217_195128_payload_3_97_security_fields.down,
+    name: '20261217_195128_payload_3_97_security_fields'
   },
 ];
