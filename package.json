@@ -47,7 +47,6 @@
     "react-dom": "19.2.8",
     "react-icons": "^5.7.0",
     "react-image-crop": "10.1.8",
-    "shadcn": "^4.24.1",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0"
@@ -63,11 +62,31 @@
     "pg": "^8.23.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   },
   "overrides": {
+    "@humanfs/node": "0.17.0",
     "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "baseline-browser-mapping": "2.11.45",
+    "brace-expansion": "5.1.6",
+    "browserslist": "4.29.6",
+    "cross-spawn": "7.1.2",
+    "dompurify": "3.5.1",
+    "esbuild": "0.25.12",
+    "fast-copy": "3.1.0",
+    "fast-uri": "3.1.9",
+    "happy-dom": "21.0.4",
+    "ip-address": "10.7.7",
+    "js-yaml": "4.3.3",
+    "minimatch": "11.0.15",
+    "semver": "7.8.6",
+    "source-map-js": "1.3.0",
+    "systeminformation": "5.33.34",
+    "undici": "7.30.5",
+    "ws": "8.23.3",
+    "zod": "4.6.7"
   }
 }
